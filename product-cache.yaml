@@ -1473,6 +1473,7 @@ UA-Intercom-Viewer:
     height: 941
   urls:
     - https://store.ui.com/us/en/category/door-access-intercoms/products/ua-intercom-viewer?variant=ua-intercom-viewer
+    - https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/ua-intercom-viewer?variant=ua-intercom-viewer
   updatedAt: '2026-08-30T03:51:14.581Z'
 UA-Intercom-Viewer-3:
   model: UA-Intercom-Viewer-3
@@ -1486,6 +1487,7 @@ UA-Intercom-Viewer-3:
     height: 941
   urls:
     - https://store.ui.com/us/en/category/door-access-intercoms/products/ua-intercom-viewer?variant=ua-intercom-viewer-3
+    - https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/ua-intercom-viewer?variant=ua-intercom-viewer-3
   updatedAt: '2026-08-30T03:51:14.629Z'
 UA-Pocket:
   model: UA-Pocket
@@ -2017,6 +2019,32 @@ UACC-AI-Theta-Video-Cable-Ext-5M:
   urls:
     - https://store.ui.com/us/en/category/physical-security-accessories/products/uacc-ai-theta-video-cable-ext-5m?variant=uacc-ai-theta-video-cable-ext-5m
   updatedAt: '2026-08-30T03:51:08.611Z'
+UACC-AlarmControl-TS:
+  model: UACC-AlarmControl-TS
+  productName: UACC-AlarmControl-TS
+  productTitle: Alarm Control Table Stand
+  productDescription: Integrated table stand for the Intercom Viewer and Alarm Keypad.
+  productId: c5d800b8-fa70-4bb6-b4e1-d43f2aa53f57
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/c5d800b8-fa70-4bb6-b4e1-d43f2aa53f57/3de0caac-9281-40c9-8cd5-964a8a5109f8.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/accessories-installations/products/uacc-alarmcontrol-ts?variant=uacc-alarmcontrol-ts
+  updatedAt: '2026-12-02T17:05:21.936Z'
+UACC-AlarmControl-WP:
+  model: UACC-AlarmControl-WP
+  productName: UACC-AlarmControl-WP
+  productTitle: Alarm Control Wall Plate
+  productDescription: Integrated wall mounting plate for the Intercom Viewer and Alarm Keypad.
+  productId: 705db55e-1aab-48af-a0ca-ce57c2192598
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/705db55e-1aab-48af-a0ca-ce57c2192598/8de4b6c9-10d0-4a0e-b0ee-61c9b8612143.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/accessories-installations/products/uacc-alarmcontrol-wp?variant=uacc-alarmcontrol-wp
+  updatedAt: '2026-12-02T17:05:22.870Z'
 UACC-AOC-QSFP28-10M:
   model: UACC-AOC-QSFP28-10M
   productName: UACC-AOC-QSFP28
@@ -4880,6 +4908,16 @@ UACC-GNSS-Antenna:
   urls:
     - https://store.ui.com/us/en/category/accessories-installations/products/uacc-gnss-antenna?variant=uacc-gnss-antenna
   updatedAt: '2026-08-30T03:51:42.714Z'
+UACC-HDD-E-10TB:
+  model: UACC-HDD-E-10TB
+  productName: UACC-HDD-E-10TB
+  productTitle: Enterprise 3.5" HDD, 10 TB
+  productDescription: Enterprise-grade 3.5" SATA hard drive ideal for storage-intensive UniFi camera security and NAS systems.
+  productId: 6989d558-da12-4602-93d9-0af35ba49f1f
+  noInTheBoxImage: true
+  urls:
+    - https://store.ui.com/us/en/category/accessories-storage/products/uacc-hdd-e-10tb?variant=uacc-hdd-e-10tb
+  updatedAt: '2026-12-02T17:05:13.322Z'
 UACC-HDD-E-16TB:
   model: UACC-HDD-E-16TB
   productName: UACC-HDD-E-16TB
@@ -8027,6 +8065,36 @@ UPS-Tower-US:
   urls:
     - https://store.ui.com/us/en/category/integrations-power-tech/products/ups-tower-us?variant=ups-tower-us
   updatedAt: '2026-08-30T03:51:18.515Z'
+USL-Alarm-Keypad-US:
+  model: USL-Alarm-Keypad-US
+  productName: USL-Alarm-Keypad
+  productTitle: Alarm Keypad
+  productDescription: >-
+    SuperLink alarm control panel with up to 1 year of battery life, featuring secure passcode disarming, one-touch
+    panic alerts, and integrated USB-C charging.
+  productId: 1a1d44a0-0a3e-4729-8e0a-e64bfb955a8a
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/1a1d44a0-0a3e-4729-8e0a-e64bfb955a8a/30125fec-9322-4472-9b77-dfc638411bf8.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/usl-alarm-keypad?variant=usl-alarm-keypad-us
+  updatedAt: '2026-12-02T17:05:06.707Z'
+USL-Button-US:
+  model: USL-Button-US
+  productName: USL-Button
+  productTitle: Action Button
+  productDescription: >-
+    SuperLink action button with up to 10 years of battery life, enabling instant emergency alerts and programmable
+    triggers for mission-critical applications.
+  productId: b82161c2-5650-44b3-ac14-e9adfae70403
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/b82161c2-5650-44b3-ac14-e9adfae70403/a18b4045-7819-42ca-828c-f5f38e1489ee.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/usl-button?variant=usl-button-us
+  updatedAt: '2026-12-02T17:05:06.684Z'
 USL-Entry-3-US:
   model: USL-Entry-3-US
   productName: USL-Entry

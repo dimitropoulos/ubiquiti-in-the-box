@@ -990,6 +990,17 @@
     "url": "https://store.ui.com/us/en/category/door-access-readers/products/ua-ultra?variant=ua-ultra"
   },
   {
+    "model": "USL-Button-US",
+    "name": "Action Button",
+    "description": "SuperLink action button with up to 10 years of battery life, enabling instant emergency alerts and programmable triggers for mission-critical applications.",
+    "image": "/images/usl-button-us.png",
+    "pdfImage": "/images/usl-button-us.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/usl-button?variant=usl-button-us"
+  },
+  {
     "model": "USW-Aggregation",
     "name": "Aggregation",
     "description": "An 8-port, Layer 2 switch made for 10G SFP+ connections.",
@@ -1650,6 +1661,28 @@
     "url": "https://store.ui.com/us/en/category/wifi-special-devices/products/u-airwire?variant=u-airwire-us"
   },
   {
+    "model": "UACC-AlarmControl-TS",
+    "name": "Alarm Control Table Stand",
+    "description": "Integrated table stand for the Intercom Viewer and Alarm Keypad.",
+    "image": "/images/uacc-alarmcontrol-ts.png",
+    "pdfImage": "/images/uacc-alarmcontrol-ts.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/accessories-installations/products/uacc-alarmcontrol-ts?variant=uacc-alarmcontrol-ts"
+  },
+  {
+    "model": "UACC-AlarmControl-WP",
+    "name": "Alarm Control Wall Plate",
+    "description": "Integrated wall mounting plate for the Intercom Viewer and Alarm Keypad.",
+    "image": "/images/uacc-alarmcontrol-wp.png",
+    "pdfImage": "/images/uacc-alarmcontrol-wp.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/accessories-installations/products/uacc-alarmcontrol-wp?variant=uacc-alarmcontrol-wp"
+  },
+  {
     "model": "UP-AlarmHub-Kit",
     "name": "Alarm Hub Kit",
     "description": "32 input zone alarm control hub for hardwire intrusion sensors powered using PoE++ input and optional battery backup.",
@@ -1659,6 +1692,17 @@
     "height": 740,
     "noImage": false,
     "url": "https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/up-alarmhub-kit?variant=up-alarmhub-kit"
+  },
+  {
+    "model": "USL-Alarm-Keypad-US",
+    "name": "Alarm Keypad",
+    "description": "SuperLink alarm control panel with up to 1 year of battery life, featuring secure passcode disarming, one-touch panic alerts, and integrated USB-C charging.",
+    "image": "/images/usl-alarm-keypad-us.png",
+    "pdfImage": "/images/usl-alarm-keypad-us.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/usl-alarm-keypad?variant=usl-alarm-keypad-us"
   },
   {
     "model": "UP-Sense",
@@ -2638,6 +2682,17 @@
     "height": 0,
     "noImage": true,
     "url": "https://store.ui.com/us/en/category/accessories-cables-dacs/products/uacc-cable-extender-c6a?variant=uacc-cable-extender-c6a-s"
+  },
+  {
+    "model": "UACC-HDD-E-10TB",
+    "name": "Enterprise 3.5\" HDD, 10 TB",
+    "description": "Enterprise-grade 3.5\" SATA hard drive ideal for storage-intensive UniFi camera security and NAS systems.",
+    "image": null,
+    "pdfImage": null,
+    "width": 0,
+    "height": 0,
+    "noImage": true,
+    "url": "https://store.ui.com/us/en/category/accessories-storage/products/uacc-hdd-e-10tb?variant=uacc-hdd-e-10tb"
   },
   {
     "model": "UACC-HDD-E-16TB",
