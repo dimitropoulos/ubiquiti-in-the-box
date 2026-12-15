@@ -9570,6 +9570,61 @@
     "url": "https://store.ui.com/us/en/category/accessories-cables-dacs/products/uacc-cable-patch-outdoor-c6a?variant=uacc-cable-patch-outdoor-c6a-8m-w"
   },
   {
+    "model": "UR-US",
+    "name": "UniFi Remote KVM",
+    "description": "A plug-and-play remote KVM solution providing 4K video resolution with ultra-low latency, supporting remote power cycling and RS232 control accessories via USB-C.",
+    "image": "/images/ur-us.png",
+    "pdfImage": "/images/ur-us.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/remote-access/products/ur?variant=ur-us"
+  },
+  {
+    "model": "UACC-UR-ATX",
+    "name": "UniFi Remote KVM ATX",
+    "description": "Enables UniFi Remote KVM to provide remote power control for ATX-based systems.",
+    "image": "/images/uacc-ur-atx.png",
+    "pdfImage": "/images/uacc-ur-atx.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/accessories-installations/products/uacc-ur-atx?variant=uacc-ur-atx"
+  },
+  {
+    "model": "UACC-UR-RM",
+    "name": "UniFi Remote KVM Rack Mount",
+    "description": "Mounts multiple UniFi Remote KVM units in a 1U rack space.",
+    "image": "/images/uacc-ur-rm.png",
+    "pdfImage": "/images/uacc-ur-rm.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-ur-rm?variant=uacc-ur-rm"
+  },
+  {
+    "model": "UACC-UR-Cable-RS232-DB9-1.8M",
+    "name": "UniFi Remote KVM RS232 DB9 Cable",
+    "description": "Braided RS232 cable that connects UniFi Remote KVM to RS232 serial devices with a DB9 port.",
+    "image": null,
+    "pdfImage": null,
+    "width": 0,
+    "height": 0,
+    "noImage": true,
+    "url": "https://store.ui.com/us/en/category/accessories-installations/products/uacc-ur-cable-rs232-db9-1-8m?variant=uacc-ur-cable-rs232-db9-1dot8m"
+  },
+  {
+    "model": "UACC-UR-Cable-RS232-RJ45-1.8M",
+    "name": "UniFi Remote KVM RS232 RJ45 Cable",
+    "description": "Braided RS232 cable that connects UniFi Remote KVM to RS232 serial devices with an RJ45 console port.",
+    "image": null,
+    "pdfImage": null,
+    "width": 0,
+    "height": 0,
+    "noImage": true,
+    "url": "https://store.ui.com/us/en/category/accessories-installations/products/uacc-ur-cable-rs232-rj45-1-8m?variant=uacc-ur-cable-rs232-rj45-1dot8m"
+  },
+  {
     "model": "UACC-Rack-Rails-Slide",
     "name": "UniFi Sliding Rack Rails",
     "description": "Adjustable sliding rails for UniFi rack-mount gear, designed for smooth sliding and flexible fit in 4-post racks.",

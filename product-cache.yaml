@@ -7483,6 +7483,52 @@ UACC-UPS-Tower-Battery:
   urls:
     - https://store.ui.com/us/en/category/accessories-poe-power/products/uacc-ups-tower-battery?variant=uacc-ups-tower-battery
   updatedAt: '2026-08-30T03:51:33.899Z'
+UACC-UR-ATX:
+  model: UACC-UR-ATX
+  productName: UACC-UR-ATX
+  productTitle: UniFi Remote KVM ATX
+  productDescription: Enables UniFi Remote KVM to provide remote power control for ATX-based systems.
+  productId: d75937f0-93d4-4a60-99fa-659b1137714b
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/d75937f0-93d4-4a60-99fa-659b1137714b/0285e550-1d1f-411a-afe5-34987bb1950d.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/accessories-installations/products/uacc-ur-atx?variant=uacc-ur-atx
+  updatedAt: '2026-12-15T17:03:21.115Z'
+UACC-UR-Cable-RS232-DB9-1.8M:
+  model: UACC-UR-Cable-RS232-DB9-1.8M
+  productName: UACC-UR-Cable-RS232-DB9-1.8M
+  productTitle: UniFi Remote KVM RS232 DB9 Cable
+  productDescription: Braided RS232 cable that connects UniFi Remote KVM to RS232 serial devices with a DB9 port.
+  productId: 922c851d-c168-4f12-ba06-8bd5666bb415
+  noInTheBoxImage: true
+  urls:
+    - https://store.ui.com/us/en/category/accessories-installations/products/uacc-ur-cable-rs232-db9-1-8m?variant=uacc-ur-cable-rs232-db9-1dot8m
+  updatedAt: '2026-12-15T17:03:20.120Z'
+UACC-UR-Cable-RS232-RJ45-1.8M:
+  model: UACC-UR-Cable-RS232-RJ45-1.8M
+  productName: UACC-UR-Cable-RS232-RJ45-1.8M
+  productTitle: UniFi Remote KVM RS232 RJ45 Cable
+  productDescription: Braided RS232 cable that connects UniFi Remote KVM to RS232 serial devices with an RJ45 console port.
+  productId: 901dc8e3-f454-4547-8e28-26aa03cf193b
+  noInTheBoxImage: true
+  urls:
+    - https://store.ui.com/us/en/category/accessories-installations/products/uacc-ur-cable-rs232-rj45-1-8m?variant=uacc-ur-cable-rs232-rj45-1dot8m
+  updatedAt: '2026-12-15T17:03:20.120Z'
+UACC-UR-RM:
+  model: UACC-UR-RM
+  productName: UACC-UR-RM
+  productTitle: UniFi Remote KVM Rack Mount
+  productDescription: Mounts multiple UniFi Remote KVM units in a 1U rack space.
+  productId: f9c351f4-15d4-4f91-a277-63ab67b454fc
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/f9c351f4-15d4-4f91-a277-63ab67b454fc/ba3f3cb0-6d98-443b-b38f-df3b9438eee3.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-ur-rm?variant=uacc-ur-rm
+  updatedAt: '2026-12-15T17:03:15.038Z'
 UACC-USL-ANT-HG:
   model: UACC-USL-ANT-HG
   productName: UACC-USL-ANT-HG
@@ -8525,6 +8571,21 @@ UPS-Tower-US:
   urls:
     - https://store.ui.com/us/en/category/integrations-power-tech/products/ups-tower-us?variant=ups-tower-us
   updatedAt: '2026-08-30T03:51:18.515Z'
+UR-US:
+  model: UR-US
+  productName: UR
+  productTitle: UniFi Remote KVM
+  productDescription: >-
+    A plug-and-play remote KVM solution providing 4K video resolution with ultra-low latency, supporting remote power
+    cycling and RS232 control accessories via USB-C.
+  productId: f673b103-6393-44a2-84a3-3d12a2234c9f
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/f673b103-6393-44a2-84a3-3d12a2234c9f/ad800341-2f72-4ff3-86cc-8f90030accb2.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/remote-access/products/ur?variant=ur-us
+  updatedAt: '2026-12-15T17:03:08.361Z'
 USL-Alarm-Keypad-US:
   model: USL-Alarm-Keypad-US
   productName: USL-Alarm-Keypad
