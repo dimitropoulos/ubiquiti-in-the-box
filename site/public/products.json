@@ -9570,6 +9570,17 @@
     "url": "https://store.ui.com/us/en/category/accessories-cables-dacs/products/uacc-cable-patch-outdoor-c6a?variant=uacc-cable-patch-outdoor-c6a-8m-w"
   },
   {
+    "model": "UR",
+    "name": "UniFi Remote KVM",
+    "description": "A plug-and-play remote KVM solution providing 4K video resolution with ultra-low latency, supporting remote power cycling and RS232 control accessories via USB-C.",
+    "image": "/images/ur.png",
+    "pdfImage": "/images/ur.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/remote-access/products/ur?variant=ur"
+  },
+  {
     "model": "UR-US",
     "name": "UniFi Remote KVM",
     "description": "A plug-and-play remote KVM solution providing 4K video resolution with ultra-low latency, supporting remote power cycling and RS232 control accessories via USB-C.",

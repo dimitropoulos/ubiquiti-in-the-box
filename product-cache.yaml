@@ -8571,6 +8571,21 @@ UPS-Tower-US:
   urls:
     - https://store.ui.com/us/en/category/integrations-power-tech/products/ups-tower-us?variant=ups-tower-us
   updatedAt: '2026-08-30T03:51:18.515Z'
+UR:
+  model: UR
+  productName: UR
+  productTitle: UniFi Remote KVM
+  productDescription: >-
+    A plug-and-play remote KVM solution providing 4K video resolution with ultra-low latency, supporting remote power
+    cycling and RS232 control accessories via USB-C.
+  productId: f673b103-6393-44a2-84a3-3d12a2234c9f
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/f673b103-6393-44a2-84a3-3d12a2234c9f/ad800341-2f72-4ff3-86cc-8f90030accb2.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/remote-access/products/ur?variant=ur
+  updatedAt: '2026-12-21T17:03:52.886Z'
 UR-US:
   model: UR-US
   productName: UR
