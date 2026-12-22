@@ -1683,6 +1683,17 @@
     "url": "https://store.ui.com/us/en/category/accessories-installations/products/uacc-alarmcontrol-wp?variant=uacc-alarmcontrol-wp"
   },
   {
+    "model": "UP-AlarmHub",
+    "name": "Alarm Hub",
+    "description": "PoE++ 32-zone alarm hub for hardwired sensors",
+    "image": "/images/up-alarmhub.png",
+    "pdfImage": "/images/up-alarmhub.png",
+    "width": 1500,
+    "height": 600,
+    "noImage": false,
+    "url": "https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/up-alarm-hub?variant=up-alarmhub"
+  },
+  {
     "model": "UP-AlarmHub-Kit",
     "name": "Alarm Hub Kit",
     "description": "32 input zone alarm control hub for hardwire intrusion sensors powered using PoE++ input and optional battery backup.",

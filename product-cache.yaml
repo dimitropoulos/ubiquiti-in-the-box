@@ -8376,6 +8376,19 @@ UP-AirQuality:
   urls:
     - https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/up-airquality?variant=up-airquality
   updatedAt: '2026-08-30T03:51:09.312Z'
+UP-AlarmHub:
+  model: UP-AlarmHub
+  productName: UP-AlarmHub
+  productTitle: Alarm Hub
+  productDescription: PoE++ 32-zone alarm hub for hardwired sensors
+  productId: 66497533-186e-4982-adf8-9f8bad1f4597
+  image:
+    originUrl: https://cdn.ecomm.ui.com/products/66497533-186e-4982-adf8-9f8bad1f4597/1ca4f643-1250-419f-b8c8-a4810b1c2393.png
+    width: 1500
+    height: 600
+  urls:
+    - https://store.ui.com/us/en/category/physical-security-sensors-alarms/products/up-alarm-hub?variant=up-alarmhub
+  updatedAt: '2026-12-22T17:03:59.440Z'
 UP-AlarmHub-Kit:
   model: UP-AlarmHub-Kit
   productName: UP-AlarmHub-Kit
