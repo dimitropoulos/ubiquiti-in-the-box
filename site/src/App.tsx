@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { Switch } from '@base-ui/react/switch';
 import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
+import { PhotoViewer } from './PhotoViewer';
 import { ProductRow } from './ProductRow';
 import { buildIndex, queryTerms, search } from './search';
 import type { Product } from './types';
@@ -76,6 +77,7 @@ export function App() {
   const [busy, setBusy] = useState(false);
   // Only matters on small screens, where there's room for one of the two.
   const [view, setView] = useState<'list' | 'review'>('list');
+  const [viewed, setViewed] = useState<Product | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -90,6 +92,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (viewed) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target instanceof HTMLElement && event.target.matches('input[type="search"], textarea')) return;
@@ -100,7 +103,7 @@ export function App() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [viewed]);
 
   const index = useMemo(
     () => buildIndex([...(products ?? [])].sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model))),
@@ -347,14 +350,21 @@ export function App() {
           <ul className="cards">
             {selectedProducts.map((product) => (
               <li key={product.model} className="card">
-                <a href={product.url} target="_blank" rel="noopener noreferrer" title="Open in the Ubiquiti store">
-                  <span className="card-image">
-                    <img src={product.image ?? undefined} alt={`What comes with ${product.name}`} loading="lazy" />
-                  </span>
-                  <span className="card-name">{product.name}</span>
-                  <span className="card-model">{product.model}</span>
-                  <span className="card-description">{product.description}</span>
-                </a>
+                <button
+                  type="button"
+                  className="card-image"
+                  onClick={() => setViewed(product)}
+                  aria-label={`Show what comes with ${product.name} full screen`}
+                >
+                  <img src={product.image ?? undefined} alt="" loading="lazy" />
+                </button>
+                <h3 className="card-name">
+                  <a href={product.url} target="_blank" rel="noopener noreferrer" title="Open in the Ubiquiti store">
+                    {product.name}
+                  </a>
+                </h3>
+                <p className="card-model">{product.model}</p>
+                <p className="card-description">{product.description}</p>
                 <button type="button" className="card-remove" onClick={() => toggle(product.model)} aria-label={`Remove ${product.name}`}>
                   <CloseIcon size={18} />
                 </button>
@@ -379,6 +389,8 @@ export function App() {
         )}
         {generateButton}
       </div>
+
+      <PhotoViewer product={viewed} onClose={() => setViewed(null)} />
 
       <div className="toast" role="status" data-open={status !== null || undefined}>
         {status}
