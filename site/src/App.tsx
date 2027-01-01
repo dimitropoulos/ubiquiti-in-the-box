@@ -20,6 +20,15 @@ const startPosition = (query: string) => (queryTerms(query).length > 0 && !isTou
 
 const plural = (count: number, noun: string) => `${count.toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`;
 
+// The browser can refuse, for example when it's set to block all site data.
+function store(storage: () => Storage, key: string, value: string): void {
+  try {
+    storage().setItem(key, value);
+  } catch {
+    // Then it's only remembered until the page is closed.
+  }
+}
+
 function useTheme(): [string, () => void] {
   // index.html has already set it.
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') ?? 'light');
@@ -31,7 +40,7 @@ function useTheme(): [string, () => void] {
 
   function toggle() {
     const next = theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', next);
+    store(() => localStorage, 'theme', next);
     setTheme(next);
   }
 
@@ -49,7 +58,7 @@ function useSelection() {
   });
 
   useEffect(() => {
-    sessionStorage.setItem(SELECTION_KEY, JSON.stringify([...selected]));
+    store(() => sessionStorage, SELECTION_KEY, JSON.stringify([...selected]));
   }, [selected]);
 
   return [selected, setSelected] as const;

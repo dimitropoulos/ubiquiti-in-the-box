@@ -15,7 +15,11 @@
   <script>
     // Before the first paint, so the page doesn't flash in the wrong theme.
     (function () {
-      var theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var theme;
+      try {
+        theme = localStorage.getItem('theme');
+      } catch (error) {}
+      theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
