@@ -8,7 +8,9 @@
   <a href="https://ubiquiti-in-the-box.dimitropoulos.dev">ubiquiti-in-the-box.dimitropoulos.dev</a>
 </h3>
 
-Ubiquiti takes a lovely photo of everything that comes in the box with a product. This site collects those photos for the whole catalog. Pick the products you have, or the ones you plan to buy, and get them all in one PDF.
+**Do you have a lot of random Ubiquiti parts and pieces lying around, and you can't figure out what they're from?**
+
+With this site you can select all the items you own and print off a PDF that shows you all the parts that came with each of them. Now you just flip through the pictures to locate the part.
 
 ## How it works
 

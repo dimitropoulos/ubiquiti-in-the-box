@@ -41,6 +41,15 @@ const Illustration = () => (
 export function HelpDialog({ repoUrl, ...modal }: ModalProps & { repoUrl: string }) {
   return (
     <Modal {...modal} title="How it works">
+      <div className="help-intro">
+        <p>
+          <strong>Do you have a lot of random Ubiquiti parts and pieces lying around, and you can’t figure out what they’re from?</strong>
+        </p>
+        <p>
+          Select all the items you own and print off a PDF that shows you all the parts that came with each of them. Now you just flip
+          through the pictures to locate the part.
+        </p>
+      </div>
       <Illustration />
       <ol className="help-steps">
         <li>
