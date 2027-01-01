@@ -38,7 +38,7 @@ Boom. It's made right in your browser and downloads when it's done.
 
 It starts with a table of contents. Then every product has a page with a photo of what's in its box.
 
-It's made for A4 paper. If yours is US Letter, change that in the settings at the top right.
+It's made for US Letter paper. If yours is A4, change that in the settings at the top right.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/pdf-dark.webp">

@@ -1,6 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { PAPER_SIZES, type Paper } from '../../scripts/pdf-shared';
+import { DEFAULT_PAPER, PAPER_SIZES, type Paper } from '../../scripts/pdf-shared';
 import { HelpDialog } from './HelpDialog';
 import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, HelpIcon, MoonIcon, SearchIcon, SettingsIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
@@ -88,7 +88,7 @@ export function App() {
   const [revealedQuery, setRevealedQuery] = useState<string | null>(null);
   const [paper, setPaper] = useState<Paper>(() => {
     const saved = load('paper');
-    return saved !== null && Object.hasOwn(PAPER_SIZES, saved) ? (saved as Paper) : 'A4';
+    return saved !== null && Object.hasOwn(PAPER_SIZES, saved) ? (saved as Paper) : DEFAULT_PAPER;
   });
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

@@ -11,11 +11,13 @@ export type PdfProduct = {
 
 // Landscape, as [width, height] in points.
 export const PAPER_SIZES = {
-  A4: [841.89, 595.28],
-  Letter: [792, 612]
+  Letter: [792, 612],
+  A4: [841.89, 595.28]
 } satisfies Record<string, [number, number]>;
 
 export type Paper = keyof typeof PAPER_SIZES;
+
+export const DEFAULT_PAPER: Paper = 'Letter';
 
 export const MARGIN = 36;
 
@@ -115,7 +117,7 @@ export async function buildPdf<T extends PdfProduct>(
   products: T[],
   loadImageBytes: (product: T) => Promise<Uint8Array>,
   onProgress?: (index: number, total: number) => void,
-  paper: Paper = 'A4'
+  paper: Paper = DEFAULT_PAPER
 ): Promise<Uint8Array> {
   const [pageWidth, pageHeight] = PAPER_SIZES[paper];
   const sanitized = products.map((product) => ({
