@@ -65,5 +65,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: update product catalog"
+          node scripts/catalog-commit-message.ts | git commit -F -
           git push
