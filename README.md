@@ -1,6 +1,9 @@
 <p align="center">
-  <a href="https://ubiquiti-in-the-box.dimitropoulos.dev">
+  <a href="https://ubiquiti-in-the-box.dimitropoulos.dev/#gh-light-mode-only">
     <img src="docs/header.webp" alt="Ubiquiti In The Box: every mount, cable and screw that comes with your gear, in one PDF.">
+  </a>
+  <a href="https://ubiquiti-in-the-box.dimitropoulos.dev/#gh-dark-mode-only">
+    <img src="docs/header-dark.webp" alt="Ubiquiti In The Box: every mount, cable and screw that comes with your gear, in one PDF.">
   </a>
 </p>
 
