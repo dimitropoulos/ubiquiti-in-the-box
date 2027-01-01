@@ -1,23 +1,62 @@
-# ubiquiti-in-the-box
+<p align="center">
+  <a href="https://ubiquiti-in-the-box.dimitropoulos.dev">
+    <img src="docs/header.webp" alt="Ubiquiti In The Box: every mount, cable and screw that comes with your gear, in one PDF.">
+  </a>
+</p>
 
-What comes in the box with Ubiquiti products: https://ubiquiti-in-the-box.dimitropoulos.dev
+<h3 align="center">
+  <a href="https://ubiquiti-in-the-box.dimitropoulos.dev">ubiquiti-in-the-box.dimitropoulos.dev</a>
+</h3>
 
-## Run it
+Ubiquiti takes a lovely photo of everything that comes in the box with a product. This site collects those photos for the whole catalog. Pick the products you have, or the ones you plan to buy, and get them all in one PDF.
 
-| | Command | Address |
-| --- | --- | --- |
-| The site | `pnpm dev` | http://localhost:5173 |
-| The traffic page, in `admin/` | `pnpm dev:admin` | http://localhost:5174 |
+## How it works
 
-The traffic page shows the real traffic, so sign in with `cf auth login` first.
+### 1. Select your products
 
-## Deploy it
+Search by name, model or description, and check what you want. Click a photo to see it full screen, or a name to open the product in the Ubiquiti store.
 
-Cloudflare builds this repository with the `cf` CLI. A push to `main` deploys, including the daily catalog updates.
+![Searching for "g6 180" with two products already selected](docs/select.webp)
 
-Every pull request gets a preview named after its number. It needs a push after the pull request is open, or else it's named after the branch.
+You can do it all from the keyboard: <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd>↓</kbd> to move, and <kbd>Enter</kbd> to select. That also clears the search, so you can type the next one right away.
 
-- The site: `https://<number>.pr.ubiquiti-in-the-box.dimitropoulos.dev`
-- The traffic page, when `admin/` changes: `https://<number>.pr.admin.ubiquiti-in-the-box.dimitropoulos.dev`. It needs the same sign-in as the real one.
+### 2. Press Generate PDF
 
-To deploy by hand, run `pnpm build && pnpm run deploy` or `pnpm deploy:admin`.
+Boom. It's made right in your browser and downloads when it's done.
+
+![Six products selected, and a message that the PDF has downloaded](docs/generate.webp)
+
+### 3. Open your PDF
+
+It starts with a table of contents. Then every product has a page with a photo of what's in its box.
+
+![The table of contents, and the page of the Cloud Gateway Fiber](docs/pdf.webp)
+
+### Want several photos on a page?
+
+Print the PDF that way. Most print windows have a "pages per sheet" setting, and this is what 4 looks like:
+
+![Four products on one sheet of paper](docs/print.webp)
+
+## On your phone, and in the dark
+
+![The product list in the light theme and the selected products in the dark theme, on a phone](docs/phone.webp)
+
+## The whole catalog
+
+If you want everything, there's [one big PDF](https://raw.githubusercontent.com/dimitropoulos/ubiquiti-in-the-box/refs/heads/main/in-the-box.pdf) with every product that has a photo. It checks for new products every day.
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Then open http://localhost:5173.
+
+---
+
+Unofficial. Not made or endorsed by Ubiquiti. Photos and names are theirs.

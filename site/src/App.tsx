@@ -1,7 +1,8 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Switch } from '@base-ui/react/switch';
-import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
+import { HelpDialog } from './HelpDialog';
+import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, HelpIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
 import { PhotoViewer } from './PhotoViewer';
 import { ProductRow } from './ProductRow';
@@ -78,6 +79,7 @@ export function App() {
   // Only matters on small screens, where there's room for one of the two.
   const [view, setView] = useState<'list' | 'review'>('list');
   const [viewed, setViewed] = useState<Product | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -92,7 +94,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (viewed) return;
+    if (viewed || helpOpen) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target instanceof HTMLElement && event.target.matches('input[type="search"], textarea')) return;
@@ -103,7 +105,7 @@ export function App() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [viewed]);
+  }, [viewed, helpOpen]);
 
   const index = useMemo(
     () => buildIndex([...(products ?? [])].sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model))),
@@ -241,6 +243,9 @@ export function App() {
             <DownloadIcon />
             <span className="wide-only">Full catalog PDF</span>
           </a>
+          <button type="button" className="button quiet icon" onClick={() => setHelpOpen(true)} aria-label="How it works" title="How it works">
+            <HelpIcon />
+          </button>
           <button
             type="button"
             className="button quiet icon"
@@ -249,7 +254,7 @@ export function App() {
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a className="button quiet icon" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
+          <a className="button quiet icon repo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
             <GitHubIcon />
           </a>
         </nav>
@@ -390,6 +395,7 @@ export function App() {
         {generateButton}
       </div>
 
+      <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} repoUrl={REPO_URL} />
       <PhotoViewer product={viewed} onClose={() => setViewed(null)} />
 
       <div className="toast" role="status" data-open={status !== null || undefined}>

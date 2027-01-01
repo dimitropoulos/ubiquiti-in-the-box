@@ -55,11 +55,13 @@ h1,
 h2,
 h3,
 p,
-ul {
+ul,
+ol {
   margin: 0;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
@@ -654,6 +656,145 @@ kbd {
   cursor: auto;
 }
 
+/* How it works */
+
+.help-backdrop {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+}
+
+.help {
+  position: fixed;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 12px 24px 24px;
+  border-radius: var(--radius-large);
+  outline: 0;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+}
+
+:root[data-theme='dark'] .help {
+  background: var(--surface);
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -12px;
+}
+
+.help-header h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.help-art {
+  display: block;
+  width: 100%;
+  margin: 8px 0 20px;
+  border-radius: var(--radius);
+  background: var(--hover);
+}
+
+.help-art .paper {
+  fill: var(--bg);
+  stroke: var(--border);
+}
+
+.help-art .line {
+  fill: var(--border);
+}
+
+.help-art .title {
+  fill: var(--text-3);
+}
+
+.help-art .accent {
+  fill: var(--accent);
+}
+
+.help-art .box {
+  stroke: var(--control-border);
+}
+
+.help-art :is(.check, .arrow, .product) {
+  stroke: var(--accent-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.help-art .check {
+  stroke: var(--on-accent);
+}
+
+.help-steps {
+  display: grid;
+  gap: 16px;
+  counter-reset: step;
+}
+
+.help-steps li {
+  position: relative;
+  padding-left: 40px;
+  counter-increment: step;
+}
+
+.help-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+
+.help-steps h3 {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.help-steps p,
+.help-tip {
+  color: var(--text-2);
+}
+
+.help-tip {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--selected);
+}
+
+.help-tip strong {
+  color: var(--text);
+}
+
+/* The header has the link when there's room. */
+.help-more {
+  display: none;
+  margin-top: 8px;
+}
+
+.help-more a {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--accent-text);
+}
+
 .toast {
   position: fixed;
   z-index: 2;
@@ -693,6 +834,7 @@ kbd {
     padding: 0 max(8px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   }
 
+  .help-header .button,
   .viewer-header .button {
     width: 44px;
     height: 44px;
@@ -797,6 +939,20 @@ kbd {
     bottom: calc(80px + env(safe-area-inset-bottom));
     left: 16px;
     max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .repo-link {
+    display: none;
+  }
+
+  .help {
+    padding: 8px 20px 12px;
+  }
+
+  .help-more {
+    display: block;
   }
 }
 
