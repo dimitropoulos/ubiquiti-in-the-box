@@ -18,7 +18,10 @@ With this site you can select all the items you own and print off a PDF that sho
 
 Search by name, model or description, and check what you want. Click a photo to see it full screen, or a name to open the product in the Ubiquiti store.
 
-![Searching for "g6 180" with two products already selected](docs/select.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/select-dark.webp">
+  <img src="docs/select.webp" alt="Searching for &quot;g6 180&quot; with two products already selected">
+</picture>
 
 You can do it all from the keyboard: <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd>↓</kbd> to move, and <kbd>Enter</kbd> to select. That also clears the search, so you can type the next one right away.
 
@@ -26,7 +29,10 @@ You can do it all from the keyboard: <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd
 
 Boom. It's made right in your browser and downloads when it's done.
 
-![Six products selected, and a message that the PDF has downloaded](docs/generate.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/generate-dark.webp">
+  <img src="docs/generate.webp" alt="Six products selected, and a message that the PDF has downloaded">
+</picture>
 
 ### 3. Open your PDF
 
@@ -34,32 +40,23 @@ It starts with a table of contents. Then every product has a page with a photo o
 
 It's made for A4 paper. If yours is US Letter, change that in the settings at the top right.
 
-![The table of contents, and the page of the Cloud Gateway Fiber](docs/pdf.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pdf-dark.webp">
+  <img src="docs/pdf.webp" alt="The table of contents, and the page of the Cloud Gateway Fiber">
+</picture>
 
 ### Want several photos on a page?
 
 Print the PDF that way. Most print windows have a "pages per sheet" setting, and this is what 4 looks like:
 
-![Four products on one sheet of paper](docs/print.webp)
-
-## On your phone, and in the dark
-
-![The product list in the light theme and the selected products in the dark theme, on a phone](docs/phone.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/print-dark.webp">
+  <img src="docs/print.webp" alt="Four products on one sheet of paper">
+</picture>
 
 ## The whole catalog
 
 If you want everything, there's [one big PDF](https://raw.githubusercontent.com/dimitropoulos/ubiquiti-in-the-box/refs/heads/main/in-the-box.pdf) with every product that has a photo. It checks for new products every day.
-
-## Run it yourself
-
-You need [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io).
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Then open http://localhost:5173.
 
 ---
 
