@@ -9,8 +9,14 @@ export type PdfProduct = {
   description: string;
 };
 
-export const PAGE_WIDTH = 841.89;
-export const PAGE_HEIGHT = 595.28;
+// Landscape, as [width, height] in points.
+export const PAPER_SIZES = {
+  A4: [841.89, 595.28],
+  Letter: [792, 612]
+} satisfies Record<string, [number, number]>;
+
+export type Paper = keyof typeof PAPER_SIZES;
+
 export const MARGIN = 36;
 
 // pdf-lib's Helvetica (WinAnsi/CP1252) can't encode some typographic unicode
@@ -53,8 +59,9 @@ export function splitWrappedLines(text: string, maxWidth: number, font: PDFFont,
   return lines;
 }
 
-export function drawIndexPages(pdf: PDFDocument, products: PdfProduct[], fontRegular: PDFFont, fontBold: PDFFont): void {
-  const contentWidth = PAGE_WIDTH - MARGIN * 2;
+export function drawIndexPages(pdf: PDFDocument, products: PdfProduct[], fontRegular: PDFFont, fontBold: PDFFont, paper: Paper): void {
+  const [pageWidth, pageHeight] = PAPER_SIZES[paper];
+  const contentWidth = pageWidth - MARGIN * 2;
   const columnGap = 28;
   const columnWidth = (contentWidth - columnGap) / 2;
   const bulletIndent = 14;
@@ -67,8 +74,8 @@ export function drawIndexPages(pdf: PDFDocument, products: PdfProduct[], fontReg
   let columnY: [number, number];
 
   function startPage(withTitle: boolean): void {
-    page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-    let top = PAGE_HEIGHT - MARGIN;
+    page = pdf.addPage([pageWidth, pageHeight]);
+    let top = pageHeight - MARGIN;
     if (withTitle) {
       page.drawText('Contents', { x: MARGIN, y: top - titleSize, size: titleSize, font: fontBold });
       top -= titleSize + 16;
@@ -107,8 +114,10 @@ export function drawIndexPages(pdf: PDFDocument, products: PdfProduct[], fontReg
 export async function buildPdf<T extends PdfProduct>(
   products: T[],
   loadImageBytes: (product: T) => Promise<Uint8Array>,
-  onProgress?: (index: number, total: number) => void
+  onProgress?: (index: number, total: number) => void,
+  paper: Paper = 'A4'
 ): Promise<Uint8Array> {
+  const [pageWidth, pageHeight] = PAPER_SIZES[paper];
   const sanitized = products.map((product) => ({
     ...product,
     name: sanitizeText(product.name),
@@ -120,22 +129,22 @@ export async function buildPdf<T extends PdfProduct>(
   const fontRegular = await pdf.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
-  drawIndexPages(pdf, sanitized, fontRegular, fontBold);
+  drawIndexPages(pdf, sanitized, fontRegular, fontBold, paper);
 
   const margin = 18;
 
   for (const [index, product] of sanitized.entries()) {
     onProgress?.(index + 1, sanitized.length);
 
-    const page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+    const page = pdf.addPage([pageWidth, pageHeight]);
 
     const titleSize = 24;
     const subtitleSize = 14;
     const descSize = 12;
     const lineGap = 6;
-    const contentWidth = PAGE_WIDTH - margin * 2;
+    const contentWidth = pageWidth - margin * 2;
 
-    let currentY = PAGE_HEIGHT - margin;
+    let currentY = pageHeight - margin;
 
     currentY -= titleSize;
     page.drawText(product.name, { x: margin, y: currentY, size: titleSize, font: fontBold });

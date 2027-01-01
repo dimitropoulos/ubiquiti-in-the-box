@@ -1,14 +1,19 @@
-import { buildPdf } from '../../scripts/pdf-shared';
+import { buildPdf, type Paper } from '../../scripts/pdf-shared';
 import type { Product } from './types';
 
-export async function generatePdf(products: Product[], onProgress?: (index: number, total: number) => void): Promise<Uint8Array> {
+export async function generatePdf(
+  products: Product[],
+  paper: Paper,
+  onProgress?: (index: number, total: number) => void
+): Promise<Uint8Array> {
   return buildPdf(
     products,
     async (product) => {
       const response = await fetch(product.pdfImage as string);
       return new Uint8Array(await response.arrayBuffer());
     },
-    onProgress
+    onProgress,
+    paper
   );
 }
 

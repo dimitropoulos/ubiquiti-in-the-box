@@ -1,12 +1,13 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Switch } from '@base-ui/react/switch';
+import { PAPER_SIZES, type Paper } from '../../scripts/pdf-shared';
 import { HelpDialog } from './HelpDialog';
-import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, HelpIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
+import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, HelpIcon, MoonIcon, SearchIcon, SettingsIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
 import { PhotoViewer } from './PhotoViewer';
 import { ProductRow } from './ProductRow';
 import { buildIndex, queryTerms, search } from './search';
+import { SettingsDialog } from './SettingsDialog';
 import type { Product } from './types';
 
 const FULL_PDF_URL = 'https://raw.githubusercontent.com/dimitropoulos/ubiquiti-in-the-box/refs/heads/main/in-the-box.pdf';
@@ -28,6 +29,14 @@ function store(storage: () => Storage, key: string, value: string): void {
     storage().setItem(key, value);
   } catch {
     // Then it's only remembered until the page is closed.
+  }
+}
+
+function load(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
   }
 }
 
@@ -73,13 +82,20 @@ export function App() {
   const [query, setQuery] = useState('');
   // The product that the arrow keys are on, as a position in `selectable`.
   const [active, setActive] = useState(-1);
-  const [includeNoImage, setIncludeNoImage] = useState(false);
+  const [includeNoImage, setIncludeNoImage] = useState(() => load('include-no-photo') === 'true');
+  // A search that also shows the products without a photo, whatever the setting is.
+  const [revealedQuery, setRevealedQuery] = useState<string | null>(null);
+  const [paper, setPaper] = useState<Paper>(() => {
+    const saved = load('paper');
+    return saved !== null && Object.hasOwn(PAPER_SIZES, saved) ? (saved as Paper) : 'A4';
+  });
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Only matters on small screens, where there's room for one of the two.
   const [view, setView] = useState<'list' | 'review'>('list');
   const [viewed, setViewed] = useState<Product | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -94,7 +110,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (viewed || helpOpen) return;
+    if (viewed || helpOpen || settingsOpen) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target instanceof HTMLElement && event.target.matches('input[type="search"], textarea')) return;
@@ -105,7 +121,7 @@ export function App() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [viewed, helpOpen]);
+  }, [viewed, helpOpen, settingsOpen]);
 
   const index = useMemo(
     () => buildIndex([...(products ?? [])].sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model))),
@@ -115,9 +131,10 @@ export function App() {
   const deferredQuery = useDeferredValue(query);
   const terms = useMemo(() => queryTerms(deferredQuery), [deferredQuery]);
   const matches = useMemo(() => search(index, deferredQuery), [index, deferredQuery]);
+  const showNoImage = includeNoImage || revealedQuery === deferredQuery;
   const visible = useMemo(
-    () => (includeNoImage ? matches : matches.filter(({ product }) => !product.noImage)),
-    [matches, includeNoImage]
+    () => (showNoImage ? matches : matches.filter(({ product }) => !product.noImage)),
+    [matches, showNoImage]
   );
   const hiddenCount = matches.length - visible.length;
 
@@ -179,6 +196,17 @@ export function App() {
     }
   }
 
+  function changeIncludeNoImage(next: boolean) {
+    store(() => localStorage, 'include-no-photo', String(next));
+    setIncludeNoImage(next);
+    setRevealedQuery(null);
+  }
+
+  function changePaper(next: Paper) {
+    store(() => localStorage, 'paper', next);
+    setPaper(next);
+  }
+
   function toggleResults() {
     setSelected((current) => {
       const next = new Set(current);
@@ -202,7 +230,7 @@ export function App() {
     setStatus(`Making a PDF of ${plural(count, 'product')}…`);
 
     try {
-      const bytes = await generatePdf(selectedProducts, (position, total) => {
+      const bytes = await generatePdf(selectedProducts, paper, (position, total) => {
         setStatus(`Adding ${position} of ${total}: ${selectedProducts[position - 1]?.name ?? ''}`);
       });
       downloadBytes(bytes, 'in-the-box.pdf', 'application/pdf');
@@ -246,9 +274,12 @@ export function App() {
           <button type="button" className="button quiet icon" onClick={() => setHelpOpen(true)} aria-label="How it works" title="How it works">
             <HelpIcon />
           </button>
+          <button type="button" className="button quiet icon" onClick={() => setSettingsOpen(true)} aria-label="Settings" title="Settings">
+            <SettingsIcon />
+          </button>
           <button
             type="button"
-            className="button quiet icon"
+            className="button quiet icon theme-button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
           >
@@ -288,18 +319,16 @@ export function App() {
             )}
           </div>
 
-          <label className="switch-row">
-            <span>Include products without a photo</span>
-            <Switch.Root className="switch" checked={includeNoImage} onCheckedChange={setIncludeNoImage}>
-              <Switch.Thumb className="switch-thumb" />
-            </Switch.Root>
-          </label>
-
           <div className="results">
             <span role="status">{products ? plural(visible.length, terms.length > 0 ? 'result' : 'product') : 'Loading…'}</span>
             {terms.length > 0 && selectable.length > 0 && (
               <button type="button" className="link" onClick={toggleResults}>
                 {allSelected ? 'Deselect' : 'Select'} {selectable.length === 1 ? 'it' : `all ${selectable.length}`}
+              </button>
+            )}
+            {terms.length === 0 && count === 0 && (
+              <button type="button" className="link" onClick={() => setHelpOpen(true)}>
+                How it works
               </button>
             )}
           </div>
@@ -325,7 +354,7 @@ export function App() {
             <li className="list-note">
               {visible.length === 0 && <p>Nothing{hiddenCount > 0 ? ' with a photo' : ''} matches “{deferredQuery.trim()}”.</p>}
               {hiddenCount > 0 && (
-                <button type="button" className="link" onClick={() => setIncludeNoImage(true)}>
+                <button type="button" className="link" onClick={() => setRevealedQuery(deferredQuery)}>
                   Show {plural(hiddenCount, 'match').replace('matchs', 'matches')} without a photo
                 </button>
               )}
@@ -396,6 +425,16 @@ export function App() {
       </div>
 
       <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} repoUrl={REPO_URL} />
+      <SettingsDialog
+        open={settingsOpen}
+        onOpenChange={setSettingsOpen}
+        includeNoImage={includeNoImage}
+        onIncludeNoImageChange={changeIncludeNoImage}
+        paper={paper}
+        onPaperChange={changePaper}
+        theme={theme}
+        onThemeToggle={toggleTheme}
+      />
       <PhotoViewer product={viewed} onClose={() => setViewed(null)} />
 
       <div className="toast" role="status" data-open={status !== null || undefined}>

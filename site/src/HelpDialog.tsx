@@ -1,5 +1,4 @@
-import { Dialog } from '@base-ui/react/dialog';
-import { CloseIcon } from './icons';
+import { Modal, type ModalProps } from './Modal';
 
 // A list with two products checked, and the PDF that it turns into.
 const Illustration = () => (
@@ -39,43 +38,32 @@ const Illustration = () => (
   </svg>
 );
 
-export function HelpDialog({ open, onOpenChange, repoUrl }: { open: boolean; onOpenChange: (open: boolean) => void; repoUrl: string }) {
+export function HelpDialog({ repoUrl, ...modal }: ModalProps & { repoUrl: string }) {
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="help-backdrop" />
-        <Dialog.Popup className="help">
-          <div className="help-header">
-            <Dialog.Title>How it works</Dialog.Title>
-            <Dialog.Close className="button quiet icon" aria-label="Close">
-              <CloseIcon />
-            </Dialog.Close>
-          </div>
-          <Illustration />
-          <ol className="help-steps">
-            <li>
-              <h3>Select your products</h3>
-              <p>Search by name, model or description, and check everything you have or plan to buy.</p>
-            </li>
-            <li>
-              <h3>Press Generate PDF</h3>
-              <p>Boom. It’s made right in your browser and downloads when it’s done.</p>
-            </li>
-            <li>
-              <h3>Open your PDF</h3>
-              <p>It starts with a table of contents. Then every product has a page with a photo of what’s in its box.</p>
-            </li>
-          </ol>
-          <p className="help-tip">
-            <strong>Want several photos on a page?</strong> Print the PDF that way: most print windows have a “pages per sheet” setting.
-          </p>
-          <p className="help-more">
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-              Source on GitHub
-            </a>
-          </p>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <Modal {...modal} title="How it works">
+      <Illustration />
+      <ol className="help-steps">
+        <li>
+          <h3>Select your products</h3>
+          <p>Search by name, model or description, and check everything you have or plan to buy.</p>
+        </li>
+        <li>
+          <h3>Press Generate PDF</h3>
+          <p>Boom. It’s made right in your browser and downloads when it’s done.</p>
+        </li>
+        <li>
+          <h3>Open your PDF</h3>
+          <p>It starts with a table of contents. Then every product has a page with a photo of what’s in its box.</p>
+        </li>
+      </ol>
+      <p className="help-tip">
+        <strong>Want several photos on a page?</strong> Print the PDF that way: most print windows have a “pages per sheet” setting.
+      </p>
+      <p className="help-more">
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer">
+          Source on GitHub
+        </a>
+      </p>
+    </Modal>
   );
 }
