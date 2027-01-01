@@ -38,41 +38,41 @@ const Illustration = () => (
   </svg>
 );
 
-export function HelpDialog({ repoUrl, ...modal }: ModalProps & { repoUrl: string }) {
-  return (
-    <Modal {...modal} title="How it works">
-      <div className="help-intro">
-        <p>
-          <strong>Do you have a lot of random Ubiquiti parts and pieces lying around, and you can’t figure out what they’re from?</strong>
-        </p>
-        <p>
-          Select all the items you own and print off a PDF that shows you all the parts that came with each of them. Now you just flip
-          through the pictures to locate the part.
-        </p>
-      </div>
-      <Illustration />
-      <ol className="help-steps">
-        <li>
-          <h3>Select your products</h3>
-          <p>Search by name, model or description, and check everything you have or plan to buy.</p>
-        </li>
-        <li>
-          <h3>Press Download PDF</h3>
-          <p>Boom. It’s made right in your browser, and then it’s in your downloads.</p>
-        </li>
-        <li>
-          <h3>Open your PDF</h3>
-          <p>It starts with a table of contents. Then every product has a page with a photo of what’s in its box.</p>
-        </li>
-      </ol>
-      <p className="help-tip">
-        <strong>Want several photos on a page?</strong> Print the PDF that way: most print windows have a “pages per sheet” setting.
+// In a window, and on the main page while nothing is selected.
+export const Help = () => (
+  <>
+    <div className="help-intro">
+      <p>
+        <strong>Do you have a lot of random Ubiquiti parts and pieces lying around, and you can’t figure out what they’re from?</strong>
       </p>
-      <p className="help-more">
-        <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-          Source on GitHub
-        </a>
+      <p>
+        Select all the items you own and print off a PDF that shows you all the parts that came with each of them. Now you just flip
+        through the pictures to locate the part.
       </p>
-    </Modal>
-  );
-}
+    </div>
+    <Illustration />
+    <ol className="help-steps">
+      <li>
+        <h3>Select your products</h3>
+        <p>Search by name, model or description, and check everything you have or plan to buy.</p>
+      </li>
+      <li>
+        <h3>Press Download PDF</h3>
+        <p>Boom. It’s made right in your browser, and then it’s in your downloads.</p>
+      </li>
+      <li>
+        <h3>Open your PDF</h3>
+        <p>It starts with a table of contents. Then every product has a page with a photo of what’s in its box.</p>
+      </li>
+    </ol>
+    <p className="help-tip">
+      <strong>Want several photos on a page?</strong> Print the PDF that way: most print windows have a “pages per sheet” setting.
+    </p>
+  </>
+);
+
+export const HelpDialog = (modal: ModalProps) => (
+  <Modal {...modal} title="How it works">
+    <Help />
+  </Modal>
+);

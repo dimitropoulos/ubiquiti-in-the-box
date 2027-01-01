@@ -1,7 +1,8 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { countPages, DEFAULT_PAPER, PAPER_SIZES, type Paper } from '../../scripts/pdf-shared';
-import { HelpDialog } from './HelpDialog';
+import { HeaderMenu } from './HeaderMenu';
+import { Help, HelpDialog } from './HelpDialog';
 import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, HelpIcon, MoonIcon, SearchIcon, SettingsIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
 import { PhotoViewer } from './PhotoViewer';
@@ -306,16 +307,17 @@ export function App() {
           </button>
           <button
             type="button"
-            className="button quiet icon theme-button"
+            className="button quiet icon"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a className="button quiet icon repo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
+          <a className="button quiet icon" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
             <GitHubIcon />
           </a>
         </nav>
+        <HeaderMenu onHelp={() => setHelpOpen(true)} onSettings={() => setSettingsOpen(true)} fullPdfUrl={FULL_PDF_URL} repoUrl={REPO_URL} />
       </header>
 
       <aside className="sidebar" aria-label="Products">
@@ -401,13 +403,22 @@ export function App() {
           <div className="wide-only toolbar-action">{generateButton}</div>
         </div>
 
-        {count === 0 ? (
-          <div className="empty">
-            <img src="/favicon.svg" alt="" width="56" height="56" />
-            <h3>What’s in the box?</h3>
-            <p>Select your products to see everything that comes with them, then save it as a PDF.</p>
-          </div>
-        ) : (
+        {/* Not while a saved selection is still loading. */}
+        {count === 0 && (products || selected.size === 0) && (
+          <>
+            <div className="empty">
+              <img src="/favicon.svg" alt="" width="56" height="56" />
+              <h3>What’s in the box?</h3>
+              <p>Select your products to see everything that comes with them, then save it as a PDF.</p>
+            </div>
+            <section className="welcome" aria-labelledby="welcome-title">
+              <h2 id="welcome-title">How it works</h2>
+              <Help />
+            </section>
+          </>
+        )}
+
+        {count > 0 && (
           <ul className="cards">
             {selectedProducts.map((product) => (
               <li key={product.model} className="card">
@@ -457,7 +468,7 @@ export function App() {
         {generateButton}
       </div>
 
-      <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} repoUrl={REPO_URL} />
+      <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} />
       <SettingsDialog
         open={settingsOpen}
         onOpenChange={setSettingsOpen}

@@ -619,7 +619,37 @@ kbd {
   border-radius: 50%;
 }
 
-.empty + .footer {
+/* The same as the window, but wider and so less tall. */
+.welcome {
+  display: none;
+  width: min(640px, 100% - 48px);
+  margin: auto;
+  padding: 20px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+}
+
+.welcome h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.welcome .help-art {
+  max-height: 120px;
+}
+
+@media (min-width: 801px) {
+  .empty {
+    display: none;
+  }
+
+  .welcome {
+    display: block;
+  }
+}
+
+.welcome + .footer {
   margin-top: 0;
   text-align: center;
 }
@@ -670,6 +700,52 @@ kbd {
   max-height: 100%;
   margin: auto;
   cursor: auto;
+}
+
+/* Menu, only on phones */
+
+.menu-button {
+  display: none;
+}
+
+.menu-positioner {
+  z-index: 3;
+}
+
+.menu {
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  outline: 0;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  outline: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu-item > svg {
+  flex: none;
+  width: 20px;
+  color: var(--text-2);
+}
+
+.menu-item[data-highlighted] {
+  background: var(--hover);
+}
+
+:root[data-theme='dark'] .menu-item[data-highlighted] {
+  background: var(--border);
 }
 
 /* Windows */
@@ -810,18 +886,6 @@ kbd {
 
 .help-tip strong {
   color: var(--text);
-}
-
-/* The header has the link when there's room. */
-.help-more {
-  display: none;
-  margin-top: 8px;
-}
-
-.help-more a {
-  display: inline-block;
-  padding: 10px 0;
-  color: var(--accent-text);
 }
 
 /* Settings */
@@ -1036,8 +1100,12 @@ label.setting {
 }
 
 @media (max-width: 480px) {
-  .header :is(.repo-link, .theme-button) {
+  .header-actions {
     display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
   }
 
   .small-only {
@@ -1051,20 +1119,10 @@ label.setting {
   .modal {
     padding: 8px 20px 12px;
   }
-
-  .help-more {
-    display: block;
-  }
 }
 
 @media (max-width: 374px) {
   .bottom-bar .page-count {
-    display: none;
-  }
-}
-
-@media (max-width: 360px) {
-  .brand-prefix {
     display: none;
   }
 }

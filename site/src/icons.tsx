@@ -65,6 +65,12 @@ export const SettingsIcon = () => (
   </Icon>
 );
 
+export const MenuIcon = () => (
+  <Icon>
+    <path d="M3.5 5.5h13m-13 4.5h13m-13 4.5h13" />
+  </Icon>
+);
+
 export const SunIcon = () => (
   <Icon>
     <circle cx="10" cy="10" r="3.2" />
