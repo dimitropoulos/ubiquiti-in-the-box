@@ -386,7 +386,7 @@ kbd {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 8px 12px;
+  padding: 5px 12px;
   border-radius: var(--radius);
   cursor: pointer;
   user-select: none;
@@ -395,7 +395,11 @@ kbd {
 
 .list > li {
   content-visibility: auto;
-  contain-intrinsic-size: auto 54px;
+  contain-intrinsic-size: auto 31px;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--hover);
 }
 
 .row:hover {
@@ -425,9 +429,14 @@ kbd {
   opacity: 0.55;
 }
 
+/* The model is at the end of the line, or below the name when it doesn't fit. */
 .row-text {
-  display: grid;
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
   min-width: 0;
 }
 
@@ -438,12 +447,12 @@ kbd {
 .row-model {
   color: var(--text-3);
   font-size: 12px;
-  line-height: 18px;
+  line-height: 16px;
   overflow-wrap: anywhere;
 }
 
 .row-description {
-  margin-top: 2px;
+  flex-basis: 100%;
   color: var(--text-2);
   font-size: 12px;
   line-height: 18px;
@@ -592,6 +601,22 @@ kbd {
   padding: 16px 24px;
   color: var(--text-3);
   font-size: 12px;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--text-2);
+}
+
+.author:hover {
+  color: var(--accent-text);
+}
+
+.author img {
+  border-radius: 50%;
 }
 
 .empty + .footer {
@@ -933,7 +958,7 @@ label.setting {
   }
 
   .row {
-    padding: 11px 8px;
+    padding: 12px 8px;
   }
 
   .checkbox {
@@ -969,6 +994,10 @@ label.setting {
   .card-name a {
     display: inline-block;
     margin: -10px 0;
+    padding: 10px 0;
+  }
+
+  .author {
     padding: 10px 0;
   }
 

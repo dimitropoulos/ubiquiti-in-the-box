@@ -11,7 +11,8 @@ import { SettingsDialog } from './SettingsDialog';
 import type { Product } from './types';
 
 const FULL_PDF_URL = 'https://raw.githubusercontent.com/dimitropoulos/ubiquiti-in-the-box/refs/heads/main/in-the-box.pdf';
-const REPO_URL = 'https://github.com/dimitropoulos/ubiquiti-in-the-box';
+const AUTHOR_URL = 'https://github.com/dimitropoulos';
+const REPO_URL = `${AUTHOR_URL}/ubiquiti-in-the-box`;
 const SELECTION_KEY = 'selection';
 
 // With a finger there are no arrow keys, and Enter is the keyboard's search button.
@@ -407,7 +408,13 @@ export function App() {
           </ul>
         )}
 
-        <footer className="footer">Unofficial. Not made or endorsed by Ubiquiti. Photos and names are theirs.</footer>
+        <footer className="footer">
+          <a className="author" href={AUTHOR_URL} target="_blank" rel="noopener noreferrer">
+            <img src="/dimitropoulos.jpg" alt="" width="20" height="20" />
+            by dimitropoulos
+          </a>
+          <p>Unofficial. Not made or endorsed by Ubiquiti. Photos and names are theirs.</p>
+        </footer>
       </main>
 
       <div className="bottom-bar">

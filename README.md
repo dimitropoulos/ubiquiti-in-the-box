@@ -30,6 +30,8 @@ Boom. It's made right in your browser and downloads when it's done.
 
 It starts with a table of contents. Then every product has a page with a photo of what's in its box.
 
+It's made for A4 paper. If yours is US Letter, change that in the settings at the top right.
+
 ![The table of contents, and the page of the Cloud Gateway Fiber](docs/pdf.webp)
 
 ### Want several photos on a page?
