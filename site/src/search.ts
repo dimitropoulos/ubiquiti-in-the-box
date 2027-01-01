@@ -73,8 +73,9 @@ export function splitMatches(text: string, terms: string[]): string[] {
   const patterns = [...terms]
     .sort((a, b) => b.length - a.length)
     .map((term) => {
-      const letters = [...term].map((letter) => letter.replace(/[.+]/, '\\$&'));
-      const pattern = letters.join(term.length >= 4 ? '[^a-z0-9+.]*' : '') + (isPlural(term) ? '?' : '');
+      const stem = isPlural(term) ? term.slice(0, -1) : term;
+      const letters = [...stem].map((letter) => letter.replace(/[.+]/, '\\$&'));
+      const pattern = letters.join(term.length >= 4 ? '[^a-z0-9+.]*' : '') + (isPlural(term) ? 's?' : '');
       return term.length >= 3 ? pattern : `(?<![a-z0-9])${pattern}`;
     });
   return text.split(new RegExp(`(${patterns.join('|')})`, 'gi'));
