@@ -1,216 +1,332 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Checkbox } from '@base-ui/react/checkbox';
-import type { Product } from './types';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Switch } from '@base-ui/react/switch';
+import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
+import { ProductRow } from './ProductRow';
+import { buildIndex, queryTerms, search } from './search';
+import type { Product } from './types';
 
 const FULL_PDF_URL = 'https://raw.githubusercontent.com/dimitropoulos/ubiquiti-in-the-box/refs/heads/main/in-the-box.pdf';
 const REPO_URL = 'https://github.com/dimitropoulos/ubiquiti-in-the-box';
+const SELECTION_KEY = 'selection';
+
+const plural = (count: number, noun: string) => `${count.toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`;
 
 function useTheme(): [string, () => void] {
-  const [theme, setTheme] = useState(() => {
-    const stored = localStorage.getItem('theme');
-    if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  // index.html has already set it.
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') ?? 'light');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131416' : '#ffffff');
   }, [theme]);
 
-  return [theme, () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))];
+  function toggle() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    setTheme(next);
+  }
+
+  return [theme, toggle];
+}
+
+// Survives a reload, but not closing the tab.
+function useSelection() {
+  const [selected, setSelected] = useState<Set<string>>(() => {
+    try {
+      return new Set(JSON.parse(sessionStorage.getItem(SELECTION_KEY) ?? '[]') as string[]);
+    } catch {
+      return new Set();
+    }
+  });
+
+  useEffect(() => {
+    sessionStorage.setItem(SELECTION_KEY, JSON.stringify([...selected]));
+  }, [selected]);
+
+  return [selected, setSelected] as const;
 }
 
 export function App() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [products, setProducts] = useState<Product[] | null>(null);
+  const [selected, setSelected] = useSelection();
   const [theme, toggleTheme] = useTheme();
+  const [query, setQuery] = useState('');
+  const [includeNoImage, setIncludeNoImage] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [view, setView] = useState<'select' | 'review'>('select');
-  const [showAll, setShowAll] = useState(false);
+  // Only matters on small screens, where there's room for one of the two.
+  const [view, setView] = useState<'list' | 'review'>('list');
+  const searchRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     fetch('products.json')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then(setProducts)
-      .catch((error) => setStatus(`Failed to load products: ${error.message}`));
+      .catch((error) => setStatus(`Couldn't load the products (${error.message}). Reload to try again.`));
   }, []);
 
-  const sorted = useMemo(
-    () => [...products].sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model)),
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.target instanceof HTMLElement && event.target.matches('input[type="search"], textarea')) return;
+      event.preventDefault();
+      // It can't get the focus while it's hidden, and waiting would lose what's typed next.
+      flushSync(() => setView('list'));
+      searchRef.current?.focus();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const index = useMemo(
+    () => buildIndex([...(products ?? [])].sort((a, b) => a.name.localeCompare(b.name) || a.model.localeCompare(b.model))),
     [products]
   );
 
-  const visible = useMemo(() => (showAll ? sorted : sorted.filter((product) => !product.noImage)), [sorted, showAll]);
+  const deferredQuery = useDeferredValue(query);
+  const terms = useMemo(() => queryTerms(deferredQuery), [deferredQuery]);
+  const matches = useMemo(() => search(index, deferredQuery), [index, deferredQuery]);
+  const visible = useMemo(
+    () => (includeNoImage ? matches : matches.filter(({ product }) => !product.noImage)),
+    [matches, includeNoImage]
+  );
+  const hiddenCount = matches.length - visible.length;
+
+  const selectable = useMemo(() => visible.filter(({ product }) => !product.noImage), [visible]);
+  const allSelected = selectable.length > 0 && selectable.every(({ product }) => selected.has(product.model));
 
   const selectedProducts = useMemo(
-    () => sorted.filter((product) => selected.has(product.model) && !product.noImage),
-    [sorted, selected]
+    () => index.map(({ product }) => product).filter((product) => selected.has(product.model) && !product.noImage),
+    [index, selected]
+  );
+  const count = selectedProducts.length;
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: 0 });
+  }, [deferredQuery]);
+
+  const toggle = useCallback(
+    (model: string) =>
+      setSelected((current) => {
+        const next = new Set(current);
+        if (!next.delete(model)) next.add(model);
+        return next;
+      }),
+    [setSelected]
   );
 
-  function toggle(model: string) {
+  function toggleResults() {
     setSelected((current) => {
       const next = new Set(current);
-      if (next.has(model)) next.delete(model);
-      else next.add(model);
+      for (const { product } of selectable) {
+        if (allSelected) next.delete(product.model);
+        else next.add(product.model);
+      }
       return next;
     });
   }
 
-  function showToast(message: string) {
-    setStatus(message);
-    window.setTimeout(() => {
-      setStatus((current) => (current === message ? null : current));
-    }, 3000);
-  }
-
-  function clearAll() {
-    setSelected(new Set());
-  }
-
-  function toggleShowAll() {
-    setShowAll((current) => {
-      const next = !current;
-      showToast(
-        next
-          ? 'Listing all items, even those without an "in the box" image.'
-          : 'Only showing items with an "in the box" image.'
-      );
-      return next;
-    });
+  function clearSearch() {
+    setQuery('');
+    searchRef.current?.focus();
   }
 
   async function handleGeneratePdf() {
-    if (selectedProducts.length === 0) return;
+    if (count === 0) return;
 
     setBusy(true);
-    setStatus(`Building PDF for ${selectedProducts.length} product(s)...`);
+    setStatus(`Making a PDF of ${plural(count, 'product')}…`);
 
     try {
-      const bytes = await generatePdf(selectedProducts, (index, total) => {
-        setStatus(`Rendering ${index}/${total}: ${selectedProducts[index - 1]?.name ?? ''}`);
+      const bytes = await generatePdf(selectedProducts, (position, total) => {
+        setStatus(`Adding ${position} of ${total}: ${selectedProducts[position - 1]?.name ?? ''}`);
       });
       downloadBytes(bytes, 'in-the-box.pdf', 'application/pdf');
-      setStatus(`Done. Downloaded PDF with ${selectedProducts.length} product(s).`);
+      const done = `Downloaded a PDF of ${plural(count, 'product')}.`;
+      setStatus(done);
+      window.setTimeout(() => setStatus((current) => (current === done ? null : current)), 4000);
     } catch (error) {
-      setStatus(`Error: ${(error as Error).message}`);
+      setStatus(`Couldn't make the PDF: ${(error as Error).message}`);
     } finally {
       setBusy(false);
     }
   }
 
-  return (
-    <div className="layout" data-view={view}>
-      <div className="mobile-tabs">
-        <button type="button" className={view === 'select' ? 'is-active' : ''} onClick={() => setView('select')}>
-          Select ({selected.size})
-        </button>
-        <button type="button" className={view === 'review' ? 'is-active' : ''} onClick={() => setView('review')}>
-          Review &amp; export
-        </button>
-      </div>
+  const generateButton = (
+    <button type="button" className="button primary" disabled={count === 0 || busy} onClick={handleGeneratePdf}>
+      {busy ? 'Making PDF…' : 'Generate PDF'}
+    </button>
+  );
 
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <h1>In The Box</h1>
-          <label className="show-all-toggle">
-            <Checkbox.Root className="checkbox-root" checked={showAll} onCheckedChange={toggleShowAll}>
-              <Checkbox.Indicator className="checkbox-indicator">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 5L4 8L9 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Checkbox.Indicator>
-            </Checkbox.Root>
-            Show all
+  return (
+    <div className="app" data-view={view}>
+      <header className="header">
+        <h1 className="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>
+            <span className="brand-prefix">Ubiquiti </span>In The Box
+          </span>
+        </h1>
+        <nav className="header-actions">
+          <a
+            className="button quiet"
+            href={FULL_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Full catalog PDF"
+            title="One big PDF with every product"
+          >
+            <DownloadIcon />
+            <span className="wide-only">Full catalog PDF</span>
+          </a>
+          <button
+            type="button"
+            className="button quiet icon"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <a className="button quiet icon" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
+            <GitHubIcon />
+          </a>
+        </nav>
+      </header>
+
+      <aside className="sidebar" aria-label="Products">
+        <div className="filters">
+          <div className="search">
+            <SearchIcon />
+            <input
+              ref={searchRef}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== 'Escape') return;
+                if (query) setQuery('');
+                else event.currentTarget.blur();
+              }}
+              placeholder="Search name, model or description"
+              aria-label="Search products"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="search"
+            />
+            {query ? (
+              <button type="button" className="search-clear" onClick={clearSearch} aria-label="Clear the search">
+                <CloseIcon size={18} />
+              </button>
+            ) : (
+              <kbd>/</kbd>
+            )}
+          </div>
+
+          <label className="switch-row">
+            <span>Include products without a photo</span>
+            <Switch.Root className="switch" checked={includeNoImage} onCheckedChange={setIncludeNoImage}>
+              <Switch.Thumb className="switch-thumb" />
+            </Switch.Root>
           </label>
+
+          <div className="results">
+            <span role="status">{products ? plural(visible.length, terms.length > 0 ? 'result' : 'product') : 'Loading…'}</span>
+            {terms.length > 0 && selectable.length > 0 && (
+              <button type="button" className="link" onClick={toggleResults}>
+                {allSelected ? 'Deselect' : 'Select'} {selectable.length === 1 ? 'it' : `all ${selectable.length}`}
+              </button>
+            )}
+          </div>
         </div>
 
-        <ul className="product-list">
-          {visible.map((product) => (
-            <li key={product.model}>
-              <label
-                className={`product-row ${selected.has(product.model) ? 'is-selected' : ''} ${
-                  product.noImage ? 'is-disabled' : ''
-                }`}
-                onClick={(event) => {
-                  if (!product.noImage) return;
-                  event.preventDefault();
-                  showToast('This item does not have an in-the-box image.');
-                }}
-              >
-                <Checkbox.Root
-                  className="checkbox-root"
-                  checked={selected.has(product.model)}
-                  disabled={product.noImage}
-                  onCheckedChange={() => toggle(product.model)}
-                >
-                  <Checkbox.Indicator className="checkbox-indicator">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M1 5L4 8L9 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </Checkbox.Indicator>
-                </Checkbox.Root>
-                <span className="product-text">
-                  <span className="product-name">{product.name}</span>
-                  <span className="product-model">{product.model}</span>
-                </span>
-              </label>
-            </li>
+        <ul className="list" ref={listRef}>
+          {visible.map(({ product, inDetails }) => (
+            <ProductRow
+              key={product.model}
+              product={product}
+              terms={terms}
+              showDescription={inDetails}
+              selected={selected.has(product.model)}
+              onToggle={toggle}
+            />
           ))}
+          {products && terms.length > 0 && (visible.length === 0 || hiddenCount > 0) && (
+            <li className="list-note">
+              {visible.length === 0 && <p>Nothing{hiddenCount > 0 ? ' with a photo' : ''} matches “{deferredQuery.trim()}”.</p>}
+              {hiddenCount > 0 && (
+                <button type="button" className="link" onClick={() => setIncludeNoImage(true)}>
+                  Show {plural(hiddenCount, 'match').replace('matchs', 'matches')} without a photo
+                </button>
+              )}
+            </li>
+          )}
         </ul>
       </aside>
 
       <main className="content">
-        <header className="toolbar">
-          <div className="toolbar-count">
-            <span className="count">{selected.size} selected</span>
-            {selected.size > 0 && (
-              <button type="button" onClick={clearAll}>
-                Clear
-              </button>
-            )}
-          </div>
-          <div className="toolbar-actions">
-            <button type="button" style={{ padding: 6 }} onClick={toggleTheme} aria-label="Toggle dark mode">
-              {theme === 'dark' ? '☀️' : '🌙'}
+        <div className="toolbar">
+          <h2>{count === 0 ? 'Nothing selected' : `${count.toLocaleString('en-US')} selected`}</h2>
+          {count > 0 && (
+            <button type="button" className="link" onClick={() => setSelected(new Set())}>
+              Clear
             </button>
-            <a className="icon-link" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" title="View source on GitHub">
-              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-              </svg>
-            </a>
-            <a className="button-link" href={FULL_PDF_URL} target="_blank" rel="noopener noreferrer">
-              Download all
-            </a>
-            <button type="button" className="primary" disabled={selected.size === 0 || busy} onClick={handleGeneratePdf}>
-              Generate PDF
-            </button>
-          </div>
-        </header>
-
-        <div className="preview">
-          {selectedProducts.length === 0 ? (
-            <p className="empty-hint">Select products from the sidebar to add them to the PDF.</p>
-          ) : (
-            <div className="preview-grid">
-              {selectedProducts.map((product) => (
-                <figure key={product.model} className="preview-card">
-                  <a href={product.url} target="_blank" rel="noopener noreferrer" title={`Open ${product.name} on store.ui.com`}>
-                    {product.image && <img src={product.image} alt={product.name} loading="lazy" />}
-                    <figcaption>
-                      <div className="product-name">{product.name}</div>
-                      <div className="product-model">{product.model}</div>
-                    </figcaption>
-                  </a>
-                </figure>
-              ))}
-            </div>
           )}
+          <div className="wide-only toolbar-action">{generateButton}</div>
         </div>
+
+        {count === 0 ? (
+          <div className="empty">
+            <img src="/favicon.svg" alt="" width="56" height="56" />
+            <h3>What’s in the box?</h3>
+            <p>Select your products to see everything that comes with them, then save it as a PDF.</p>
+          </div>
+        ) : (
+          <ul className="cards">
+            {selectedProducts.map((product) => (
+              <li key={product.model} className="card">
+                <a href={product.url} target="_blank" rel="noopener noreferrer" title="Open in the Ubiquiti store">
+                  <span className="card-image">
+                    <img src={product.image ?? undefined} alt={`What comes with ${product.name}`} loading="lazy" />
+                  </span>
+                  <span className="card-name">{product.name}</span>
+                  <span className="card-model">{product.model}</span>
+                  <span className="card-description">{product.description}</span>
+                </a>
+                <button type="button" className="card-remove" onClick={() => toggle(product.model)} aria-label={`Remove ${product.name}`}>
+                  <CloseIcon size={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <footer className="footer">Unofficial. Not made or endorsed by Ubiquiti. Photos and names are theirs.</footer>
       </main>
 
-      {status && <div className="status">{status}</div>}
+      <div className="bottom-bar">
+        {view === 'list' ? (
+          <button type="button" className="button" onClick={() => setView('review')}>
+            Review{count > 0 ? ` ${count}` : ''}
+          </button>
+        ) : (
+          <button type="button" className="button" onClick={() => setView('list')}>
+            <BackIcon />
+            Products
+          </button>
+        )}
+        {generateButton}
+      </div>
+
+      <div className="toast" role="status" data-open={status !== null || undefined}>
+        {status}
+      </div>
     </div>
   );
 }

@@ -2,8 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ubiquiti In The Box</title>
+  <meta name="description" content="See what comes in the box with Ubiquiti products, and make a PDF of the ones you have." />
+  <meta property="og:title" content="Ubiquiti In The Box" />
+  <meta property="og:description" content="See what comes in the box with Ubiquiti products, and make a PDF of the ones you have." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ubiquiti-in-the-box.dimitropoulos.dev/" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script>
+    // Before the first paint, so the page doesn't flash in the wrong theme.
+    (function () {
+      var theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>

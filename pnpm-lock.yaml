@@ -27,6 +27,9 @@ importers:
         specifier: ^19.1.0
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@fontsource/lato':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
@@ -335,6 +338,9 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource/lato@6.0.2':
+    resolution: {integrity: sha512-3+imT9z3aL//HXctq9Z4sEyDZir4cETVosMkTs6bNHwqoTvpEElr/PHp84CrS6IibByUYsFEVGW97n+iwG34pg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1277,6 +1283,8 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource/lato@6.0.2': {}
 
   '@img/colour@1.1.0': {}
 
