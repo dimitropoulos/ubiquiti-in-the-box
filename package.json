@@ -14,6 +14,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "cf deploy site/dist",
+    "deploy:admin": "pnpm --filter ./admin run deploy",
     "deploy:preview": "node scripts/deploy-preview.ts"
   },
   "dependencies": {
