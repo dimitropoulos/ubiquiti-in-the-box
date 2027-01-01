@@ -57,8 +57,8 @@ export function HelpDialog({ repoUrl, ...modal }: ModalProps & { repoUrl: string
           <p>Search by name, model or description, and check everything you have or plan to buy.</p>
         </li>
         <li>
-          <h3>Press Generate PDF</h3>
-          <p>Boom. It’s made right in your browser and downloads when it’s done.</p>
+          <h3>Press Download PDF</h3>
+          <p>Boom. It’s made right in your browser, and then it’s in your downloads.</p>
         </li>
         <li>
           <h3>Open your PDF</h3>

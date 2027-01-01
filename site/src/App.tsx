@@ -1,6 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { DEFAULT_PAPER, PAPER_SIZES, type Paper } from '../../scripts/pdf-shared';
+import { countPages, DEFAULT_PAPER, PAPER_SIZES, type Paper } from '../../scripts/pdf-shared';
 import { HelpDialog } from './HelpDialog';
 import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, HelpIcon, MoonIcon, SearchIcon, SettingsIcon, SunIcon } from './icons';
 import { downloadBytes, generatePdf } from './pdf';
@@ -151,6 +151,15 @@ export function App() {
   );
   const count = selectedProducts.length;
 
+  const [pageCount, setPageCount] = useState<number | null>(null);
+  useEffect(() => {
+    let current = true;
+    countPages(selectedProducts, { paper, contents }).then((pages) => current && setPageCount(pages));
+    return () => {
+      current = false;
+    };
+  }, [selectedProducts, paper, contents]);
+
   // Before the effect in ProductRow that scrolls to the highlighted row.
   useLayoutEffect(() => {
     listRef.current?.scrollTo({ top: 0 });
@@ -257,7 +266,14 @@ export function App() {
 
   const generateButton = (
     <button type="button" className="button primary" disabled={count === 0 || busy} onClick={handleGeneratePdf}>
-      {busy ? 'Making PDF…' : 'Generate PDF'}
+      <DownloadIcon />
+      {busy ? (
+        'Making PDF…'
+      ) : (
+        <span>
+          Download PDF{count > 0 && pageCount !== null && <span className="page-count"> ({plural(pageCount, 'page')})</span>}
+        </span>
+      )}
     </button>
   );
 

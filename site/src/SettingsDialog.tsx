@@ -42,7 +42,7 @@ export function SettingsDialog({
         <label className="setting">
           <span>
             Table of contents
-            <small>At the start of the PDFs you generate.</small>
+            <small>At the start of the PDFs you download.</small>
           </span>
           <Switch.Root className="switch" checked={contents} onCheckedChange={onContentsChange}>
             <Switch.Thumb className="switch-thumb" />
@@ -53,7 +53,7 @@ export function SettingsDialog({
           <legend className="visually-hidden">Paper size of the PDF</legend>
           <span aria-hidden="true">
             Paper size
-            <small>For the PDFs you generate.</small>
+            <small>For the PDFs you download.</small>
           </span>
           <span className="segments">
             {PAPERS.map((name) => (

@@ -26,9 +26,9 @@ Search by name, model or description, and check what you want. Click a photo to 
 
 You can do it all from the keyboard: <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd>↓</kbd> to move, and <kbd>Enter</kbd> to select. That also clears the search, so you can type the next one right away.
 
-### 2. Press Generate PDF
+### 2. Press Download PDF
 
-Boom. It's made right in your browser and downloads when it's done.
+Boom. It's made right in your browser, and then it's in your downloads.
 
 ![Six products selected, and a message that the PDF has downloaded](docs/generate.webp#gh-light-mode-only)
 ![Six products selected, and a message that the PDF has downloaded](docs/generate-dark.webp#gh-dark-mode-only)

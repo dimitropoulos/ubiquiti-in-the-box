@@ -1015,8 +1015,8 @@ label.setting {
   .bottom-bar {
     grid-area: bar;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(max-content, 1fr) auto;
+    gap: 8px;
     padding: 10px 16px max(10px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--border);
     background: var(--bg);
@@ -1024,6 +1024,7 @@ label.setting {
 
   .bottom-bar .button {
     min-height: 44px;
+    padding-inline: 12px;
   }
 
   .toast {
@@ -1053,6 +1054,12 @@ label.setting {
 
   .help-more {
     display: block;
+  }
+}
+
+@media (max-width: 374px) {
+  .bottom-bar .page-count {
+    display: none;
   }
 }
 

@@ -120,12 +120,8 @@ export function drawIndexPages(pdf: PDFDocument, products: PdfProduct[], fontReg
   }
 }
 
-export async function buildPdf<T extends PdfProduct>(
-  products: T[],
-  loadImageBytes: (product: T) => Promise<Uint8Array>,
-  { paper = DEFAULT_PAPER, contents = true, onProgress }: PdfOptions = {}
-): Promise<Uint8Array> {
-  const [pageWidth, pageHeight] = PAPER_SIZES[paper];
+// Everything that comes before the products.
+async function startPdf<T extends PdfProduct>(products: T[], paper: Paper, contents: boolean) {
   const sanitized = products.map((product) => ({
     ...product,
     name: sanitizeText(product.name),
@@ -138,6 +134,24 @@ export async function buildPdf<T extends PdfProduct>(
   const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
   if (contents) drawIndexPages(pdf, sanitized, fontRegular, fontBold, paper);
+
+  return { pdf, sanitized, fontRegular, fontBold };
+}
+
+// How many pages buildPdf would make. The table of contents can take several.
+export async function countPages(products: PdfProduct[], { paper = DEFAULT_PAPER, contents = true }: PdfOptions = {}): Promise<number> {
+  if (!contents) return products.length;
+  const { pdf } = await startPdf(products, paper, contents);
+  return pdf.getPageCount() + products.length;
+}
+
+export async function buildPdf<T extends PdfProduct>(
+  products: T[],
+  loadImageBytes: (product: T) => Promise<Uint8Array>,
+  { paper = DEFAULT_PAPER, contents = true, onProgress }: PdfOptions = {}
+): Promise<Uint8Array> {
+  const [pageWidth, pageHeight] = PAPER_SIZES[paper];
+  const { pdf, sanitized, fontRegular, fontBold } = await startPdf(products, paper, contents);
 
   const margin = 18;
 
