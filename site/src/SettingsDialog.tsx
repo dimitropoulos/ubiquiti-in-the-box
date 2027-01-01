@@ -7,13 +7,25 @@ const PAPERS = Object.keys(PAPER_SIZES) as Paper[];
 type Props = ModalProps & {
   includeNoImage: boolean;
   onIncludeNoImageChange: (include: boolean) => void;
+  contents: boolean;
+  onContentsChange: (contents: boolean) => void;
   paper: Paper;
   onPaperChange: (paper: Paper) => void;
   theme: string;
   onThemeToggle: () => void;
 };
 
-export function SettingsDialog({ includeNoImage, onIncludeNoImageChange, paper, onPaperChange, theme, onThemeToggle, ...modal }: Props) {
+export function SettingsDialog({
+  includeNoImage,
+  onIncludeNoImageChange,
+  contents,
+  onContentsChange,
+  paper,
+  onPaperChange,
+  theme,
+  onThemeToggle,
+  ...modal
+}: Props) {
   return (
     <Modal {...modal} title="Settings">
       <div className="settings">
@@ -23,6 +35,16 @@ export function SettingsDialog({ includeNoImage, onIncludeNoImageChange, paper, 
             <small>They’re in the list, but can’t be selected.</small>
           </span>
           <Switch.Root className="switch" checked={includeNoImage} onCheckedChange={onIncludeNoImageChange}>
+            <Switch.Thumb className="switch-thumb" />
+          </Switch.Root>
+        </label>
+
+        <label className="setting">
+          <span>
+            Table of contents
+            <small>At the start of the PDFs you generate.</small>
+          </span>
+          <Switch.Root className="switch" checked={contents} onCheckedChange={onContentsChange}>
             <Switch.Thumb className="switch-thumb" />
           </Switch.Root>
         </label>

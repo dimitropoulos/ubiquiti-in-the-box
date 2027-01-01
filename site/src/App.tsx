@@ -86,6 +86,7 @@ export function App() {
   const [includeNoImage, setIncludeNoImage] = useState(() => load('include-no-photo') === 'true');
   // A search that also shows the products without a photo, whatever the setting is.
   const [revealedQuery, setRevealedQuery] = useState<string | null>(null);
+  const [contents, setContents] = useState(() => load('contents') !== 'false');
   const [paper, setPaper] = useState<Paper>(() => {
     const saved = load('paper');
     return saved !== null && Object.hasOwn(PAPER_SIZES, saved) ? (saved as Paper) : DEFAULT_PAPER;
@@ -203,6 +204,11 @@ export function App() {
     setRevealedQuery(null);
   }
 
+  function changeContents(next: boolean) {
+    store(() => localStorage, 'contents', String(next));
+    setContents(next);
+  }
+
   function changePaper(next: Paper) {
     store(() => localStorage, 'paper', next);
     setPaper(next);
@@ -231,8 +237,12 @@ export function App() {
     setStatus(`Making a PDF of ${plural(count, 'product')}…`);
 
     try {
-      const bytes = await generatePdf(selectedProducts, paper, (position, total) => {
-        setStatus(`Adding ${position} of ${total}: ${selectedProducts[position - 1]?.name ?? ''}`);
+      const bytes = await generatePdf(selectedProducts, {
+        paper,
+        contents,
+        onProgress: (position, total) => {
+          setStatus(`Adding ${position} of ${total}: ${selectedProducts[position - 1]?.name ?? ''}`);
+        }
       });
       downloadBytes(bytes, 'in-the-box.pdf', 'application/pdf');
       const done = `Downloaded a PDF of ${plural(count, 'product')}.`;
@@ -437,6 +447,8 @@ export function App() {
         onOpenChange={setSettingsOpen}
         includeNoImage={includeNoImage}
         onIncludeNoImageChange={changeIncludeNoImage}
+        contents={contents}
+        onContentsChange={changeContents}
         paper={paper}
         onPaperChange={changePaper}
         theme={theme}

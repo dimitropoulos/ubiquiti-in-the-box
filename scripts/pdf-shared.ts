@@ -19,6 +19,13 @@ export type Paper = keyof typeof PAPER_SIZES;
 
 export const DEFAULT_PAPER: Paper = 'Letter';
 
+export type PdfOptions = {
+  paper?: Paper;
+  // Whether it starts with a table of contents.
+  contents?: boolean;
+  onProgress?: (index: number, total: number) => void;
+};
+
 export const MARGIN = 36;
 
 // pdf-lib's Helvetica (WinAnsi/CP1252) can't encode some typographic unicode
@@ -116,8 +123,7 @@ export function drawIndexPages(pdf: PDFDocument, products: PdfProduct[], fontReg
 export async function buildPdf<T extends PdfProduct>(
   products: T[],
   loadImageBytes: (product: T) => Promise<Uint8Array>,
-  onProgress?: (index: number, total: number) => void,
-  paper: Paper = DEFAULT_PAPER
+  { paper = DEFAULT_PAPER, contents = true, onProgress }: PdfOptions = {}
 ): Promise<Uint8Array> {
   const [pageWidth, pageHeight] = PAPER_SIZES[paper];
   const sanitized = products.map((product) => ({
@@ -131,7 +137,7 @@ export async function buildPdf<T extends PdfProduct>(
   const fontRegular = await pdf.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
-  drawIndexPages(pdf, sanitized, fontRegular, fontBold, paper);
+  if (contents) drawIndexPages(pdf, sanitized, fontRegular, fontBold, paper);
 
   const margin = 18;
 

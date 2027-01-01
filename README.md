@@ -18,10 +18,8 @@ With this site you can select all the items you own and print off a PDF that sho
 
 Search by name, model or description, and check what you want. Click a photo to see it full screen, or a name to open the product in the Ubiquiti store.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/select-dark.webp">
-  <img src="docs/select.webp" alt="Searching for &quot;g6 180&quot; with two products already selected">
-</picture>
+![Searching for "g6 180" with two products already selected](docs/select.webp#gh-light-mode-only)
+![Searching for "g6 180" with two products already selected](docs/select-dark.webp#gh-dark-mode-only)
 
 You can do it all from the keyboard: <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd>↓</kbd> to move, and <kbd>Enter</kbd> to select. That also clears the search, so you can type the next one right away.
 
@@ -29,30 +27,24 @@ You can do it all from the keyboard: <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd
 
 Boom. It's made right in your browser and downloads when it's done.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/generate-dark.webp">
-  <img src="docs/generate.webp" alt="Six products selected, and a message that the PDF has downloaded">
-</picture>
+![Six products selected, and a message that the PDF has downloaded](docs/generate.webp#gh-light-mode-only)
+![Six products selected, and a message that the PDF has downloaded](docs/generate-dark.webp#gh-dark-mode-only)
 
 ### 3. Open your PDF
 
 It starts with a table of contents. Then every product has a page with a photo of what's in its box.
 
-It's made for US Letter paper. If yours is A4, change that in the settings at the top right.
+It's made for US Letter paper. In the settings at the top right, you can change that to A4 or leave out the table of contents.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/pdf-dark.webp">
-  <img src="docs/pdf.webp" alt="The table of contents, and the page of the Cloud Gateway Fiber">
-</picture>
+![The table of contents, and the page of the Cloud Gateway Fiber](docs/pdf.webp#gh-light-mode-only)
+![The table of contents, and the page of the Cloud Gateway Fiber](docs/pdf-dark.webp#gh-dark-mode-only)
 
 ### Want several photos on a page?
 
 Print the PDF that way. Most print windows have a "pages per sheet" setting, and this is what 4 looks like:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/print-dark.webp">
-  <img src="docs/print.webp" alt="Four products on one sheet of paper">
-</picture>
+![Four products on one sheet of paper](docs/print.webp#gh-light-mode-only)
+![Four products on one sheet of paper](docs/print-dark.webp#gh-dark-mode-only)
 
 ## The whole catalog
 
