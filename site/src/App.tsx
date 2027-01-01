@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Switch } from '@base-ui/react/switch';
 import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
@@ -10,6 +10,13 @@ import type { Product } from './types';
 const FULL_PDF_URL = 'https://raw.githubusercontent.com/dimitropoulos/ubiquiti-in-the-box/refs/heads/main/in-the-box.pdf';
 const REPO_URL = 'https://github.com/dimitropoulos/ubiquiti-in-the-box';
 const SELECTION_KEY = 'selection';
+
+// With a finger there are no arrow keys, and Enter is the keyboard's search button.
+const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
+
+// A search starts on its best result. Without one, nothing is highlighted, so
+// that a stray Enter doesn't select anything.
+const startPosition = (query: string) => (queryTerms(query).length > 0 && !isTouch() ? 0 : -1);
 
 const plural = (count: number, noun: string) => `${count.toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`;
 
@@ -111,7 +118,8 @@ export function App() {
   );
   const count = selectedProducts.length;
 
-  useEffect(() => {
+  // Before the effect in ProductRow that scrolls to the highlighted row.
+  useLayoutEffect(() => {
     listRef.current?.scrollTo({ top: 0 });
   }, [deferredQuery]);
 
@@ -127,10 +135,10 @@ export function App() {
 
   function changeQuery(next: string) {
     setQuery(next);
-    setActive(-1);
+    setActive(startPosition(next));
   }
 
-  // Type, arrow down, Enter, and the search is ready for the next product.
+  // Type, Enter, and the search is ready for the next product.
   function handleSearchKey(event: ReactKeyboardEvent<HTMLInputElement>) {
     if (event.nativeEvent.isComposing) return;
     // The list can be a moment behind what's been typed.
@@ -141,10 +149,13 @@ export function App() {
       setActive((position) => Math.min(position + 1, current.length - 1));
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setActive((position) => Math.max(position - 1, -1));
+      setActive((position) => Math.max(position - 1, startPosition(query)));
     } else if (event.key === 'Enter') {
       const product = current[active]?.product;
-      if (!product) return;
+      if (!product) {
+        if (isTouch()) event.currentTarget.blur();
+        return;
+      }
       event.preventDefault();
       setSelected((selection) => new Set(selection).add(product.model));
       if (query) changeQuery('');
@@ -242,6 +253,7 @@ export function App() {
               value={query}
               onChange={(event) => changeQuery(event.target.value)}
               onKeyDown={handleSearchKey}
+              onFocus={() => setActive(startPosition(query))}
               onBlur={() => setActive(-1)}
               placeholder="Search name, model or description"
               aria-label="Search products"
