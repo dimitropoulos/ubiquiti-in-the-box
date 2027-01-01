@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Switch } from '@base-ui/react/switch';
 import { BackIcon, CloseIcon, DownloadIcon, GitHubIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
@@ -53,6 +53,8 @@ export function App() {
   const [selected, setSelected] = useSelection();
   const [theme, toggleTheme] = useTheme();
   const [query, setQuery] = useState('');
+  // The product that the arrow keys are on, as a position in `selectable`.
+  const [active, setActive] = useState(-1);
   const [includeNoImage, setIncludeNoImage] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -101,6 +103,8 @@ export function App() {
   const selectable = useMemo(() => visible.filter(({ product }) => !product.noImage), [visible]);
   const allSelected = selectable.length > 0 && selectable.every(({ product }) => selected.has(product.model));
 
+  const activeProduct = selectable[active]?.product;
+
   const selectedProducts = useMemo(
     () => index.map(({ product }) => product).filter((product) => selected.has(product.model) && !product.noImage),
     [index, selected]
@@ -121,6 +125,35 @@ export function App() {
     [setSelected]
   );
 
+  function changeQuery(next: string) {
+    setQuery(next);
+    setActive(-1);
+  }
+
+  // Type, arrow down, Enter, and the search is ready for the next product.
+  function handleSearchKey(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
+    // The list can be a moment behind what's been typed.
+    const current = query === deferredQuery ? selectable : search(index, query).filter(({ product }) => !product.noImage);
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActive((position) => Math.min(position + 1, current.length - 1));
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActive((position) => Math.max(position - 1, -1));
+    } else if (event.key === 'Enter') {
+      const product = current[active]?.product;
+      if (!product) return;
+      event.preventDefault();
+      setSelected((selection) => new Set(selection).add(product.model));
+      if (query) changeQuery('');
+    } else if (event.key === 'Escape') {
+      if (query) changeQuery('');
+      else event.currentTarget.blur();
+    }
+  }
+
   function toggleResults() {
     setSelected((current) => {
       const next = new Set(current);
@@ -133,7 +166,7 @@ export function App() {
   }
 
   function clearSearch() {
-    setQuery('');
+    changeQuery('');
     searchRef.current?.focus();
   }
 
@@ -207,12 +240,9 @@ export function App() {
               ref={searchRef}
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key !== 'Escape') return;
-                if (query) setQuery('');
-                else event.currentTarget.blur();
-              }}
+              onChange={(event) => changeQuery(event.target.value)}
+              onKeyDown={handleSearchKey}
+              onBlur={() => setActive(-1)}
               placeholder="Search name, model or description"
               aria-label="Search products"
               autoComplete="off"
@@ -246,6 +276,10 @@ export function App() {
           </div>
         </div>
 
+        <div className="visually-hidden" role="status">
+          {activeProduct && `${activeProduct.name}, ${activeProduct.model}${selected.has(activeProduct.model) ? ', selected' : ''}`}
+        </div>
+
         <ul className="list" ref={listRef}>
           {visible.map(({ product, inDetails }) => (
             <ProductRow
@@ -254,6 +288,7 @@ export function App() {
               terms={terms}
               showDescription={inDetails}
               selected={selected.has(product.model)}
+              active={product === activeProduct}
               onToggle={toggle}
             />
           ))}
