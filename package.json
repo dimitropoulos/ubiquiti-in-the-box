@@ -15,7 +15,9 @@
     "preview": "vite preview",
     "deploy": "cf deploy site/dist",
     "deploy:admin": "pnpm --filter ./admin run deploy",
-    "deploy:preview": "node scripts/deploy-preview.ts"
+    "deploy:preview": "node scripts/deploy-preview.ts site/dist",
+    "dev:admin": "pnpm --filter ./admin run dev",
+    "deploy:admin:preview": "pnpm --filter ./admin run deploy:preview"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
