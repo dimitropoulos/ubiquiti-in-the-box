@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { Checkbox } from '@base-ui/react/checkbox';
 import { CheckIcon } from './icons';
 import { splitMatches } from './search';
@@ -13,13 +13,26 @@ type Props = {
   terms: string[];
   showDescription: boolean;
   selected: boolean;
+  // Where the arrow keys are.
+  active: boolean;
   onToggle: (model: string) => void;
 };
 
-export const ProductRow = memo(function ProductRow({ product, terms, showDescription, selected, onToggle }: Props) {
+export const ProductRow = memo(function ProductRow({ product, terms, showDescription, selected, active, onToggle }: Props) {
+  const ref = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    if (active) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
+
   return (
-    <li>
-      <label className="row" data-selected={selected || undefined} data-disabled={product.noImage || undefined}>
+    <li ref={ref}>
+      <label
+        className="row"
+        data-active={active || undefined}
+        data-selected={selected || undefined}
+        data-disabled={product.noImage || undefined}
+      >
         <Checkbox.Root
           className="checkbox"
           checked={selected}
